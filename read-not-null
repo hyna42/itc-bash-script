@@ -1,0 +1,9 @@
+#!/bin/bash
+
+while [[ -z $prenom || -z $nom ]]; do
+	echo "Veuillez saisir vos <prenom> <nom>"
+	read prenom nom
+done
+echo "--------------------------"
+echo "Bonjour $prenom $nom"
+
