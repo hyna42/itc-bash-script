@@ -1,0 +1,9 @@
+#!/bin/bash
+
+services=("sshd" "syslog" "vmtoolsd") # liste des services à redemarrer
+
+for service in ${services[*]}; do # itérer sur chaque service
+	echo "🚀 Redémarrage de $service ..."
+	sudo systemctl restart "$service" # redémarrer le service
+	echo "[$?] $service" # vérification du code retour
+done

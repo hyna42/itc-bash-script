@@ -1,0 +1,12 @@
+#!/bin/bash
+
+IP_FILE="$HOME/Desktop/cours/it-connect/bash-script/black-list-ip.txt" # liste noire IP
+
+while IFS= read -r ip;do # ISF= préserve les espaces, -r désactive l'intérpretation des \
+	if [[ -n $ip ]]; then # vérifier que la ligne n'est pas vide
+		echo "🚀 Bannissement de $ip..."
+		cscli decisions add --ip "$ip" # créer la règle de ban pour l'IP en cours
+		echo "[$?] $ip" # vérification du code retour
+	fi
+done < "$IP_FILE" # redirecion du fichier vers le stdin du while
+
